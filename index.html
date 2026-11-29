@@ -50,7 +50,7 @@ const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 function safeReadStorage() {
 try {
 const raw = window.localStorage.getItem(STORAGE_KEY);
-return raw ? JSON.parse(raw) : null;
+return raw ? normalizeAppData(JSON.parse(raw)) : null;
 } catch (e) {
 return null;
 }
@@ -189,6 +189,21 @@ autoSync: false
 }
 };
 }
+function normalizeAppData(raw) {
+if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return null;
+const defaultSyncConfig = createDefaultData().syncConfig;
+const syncConfig = (raw.syncConfig && typeof raw.syncConfig === 'object' && !Array.isArray(raw.syncConfig))
+? { ...defaultSyncConfig, ...raw.syncConfig }
+: { ...defaultSyncConfig };
+return {
+updatedAt: typeof raw.updatedAt === 'number' && isFinite(raw.updatedAt) ? raw.updatedAt : 0,
+commitments: Array.isArray(raw.commitments) ? raw.commitments : [],
+tasks: Array.isArray(raw.tasks) ? raw.tasks : [],
+events: Array.isArray(raw.events) ? raw.events : [],
+weeks: (raw.weeks && typeof raw.weeks === 'object' && !Array.isArray(raw.weeks)) ? raw.weeks : {},
+syncConfig
+};
+}
 let appData = safeReadStorage() || createDefaultData();
 let uiState = {
 activeTab: 'week',      // week | calendar | commitments | review | me
@@ -301,11 +316,13 @@ weeks: appData.weeks
 };
 }
 function applyCloudSnapshot(cloudObj) {
-appData.commitments = cloudObj.commitments;
-appData.tasks = cloudObj.tasks;
-appData.events = cloudObj.events;
-appData.weeks = cloudObj.weeks;
-appData.updatedAt = cloudObj.updatedAt || Date.now();
+const normalized = normalizeAppData(cloudObj);
+if (!normalized) return;
+appData.commitments = normalized.commitments;
+appData.tasks = normalized.tasks;
+appData.events = normalized.events;
+appData.weeks = normalized.weeks;
+appData.updatedAt = normalized.updatedAt || Date.now();
 appData.syncConfig.lastSyncedAt = new Date().toLocaleString('zh-CN', { hour12: false });
 safeWriteStorage(appData);
 syncMeta.baseRev = appData.updatedAt || null;
@@ -859,7 +876,7 @@ const done = weekTasks.filter(t => t.status === 'done').length;
 const inProg = weekTasks.filter(t => t.status === 'in_progress').length;
 const migrated = weekTasks.filter(t => t.status === 'migrated').length;
 const rate = total > 0 ? Math.round((done / total) * 100) : 0;
-const unfinished = weekTasks.filter(t => t.status === 'todo' || t.status === 'in_progress' || t.status === 'migrated');
+const unfinished = weekTasks.filter(t => t.status === 'todo' || t.status === 'in_progress');
 const commitmentMap = Object.fromEntries(appData.commitments.map(c => [c.id, c]));
 return `
 <div class="flex-1 min-h-0 flex flex-col px-3 py-2.5 gap-2 overflow-hidden max-w-5xl w-full mx-auto">
@@ -1684,13 +1701,11 @@ reader.onload = () => {
 try {
 const parsedRaw = JSON.parse(reader.result);
 const parsed = (parsedRaw && parsedRaw.data && parsedRaw.data.commitments) ? parsedRaw.data : parsedRaw;
-if (!parsed.commitments || !parsed.tasks) throw new Error('格式无效');
-const keepSyncConfig = appData.syncConfig;
-appData = parsed;
-if (keepSyncConfig) appData.syncConfig = keepSyncConfig;
-if (!appData.syncConfig) appData.syncConfig = { workerUrl: '', username: '', appPassword: '', remotePath: '/WeekGrid-Lawyer/weekgrid.enc.json', passphrase: '', lastSyncedAt: '', autoSync: false };
-if (!Array.isArray(appData.events)) appData.events = [];
-if (!appData.weeks || typeof appData.weeks !== 'object') appData.weeks = {};
+if (!Array.isArray(parsed.commitments) || !Array.isArray(parsed.tasks)) throw new Error('格式无效');
+const normalized = normalizeAppData(parsed);
+if (!normalized) throw new Error('格式无效');
+if (appData.syncConfig) normalized.syncConfig = appData.syncConfig;
+appData = normalized;
 persist();
 showToast('已成功恢复备份数据');
 render();
