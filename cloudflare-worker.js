@@ -47,6 +47,15 @@ export default {
       return new Response('Unauthorized', { status: 401, headers: corsHeaders });
     }
 
+    const MAX_BODY_BYTES = 1024 * 1024;
+    const contentLengthHeader = request.headers.get('Content-Length');
+    if (contentLengthHeader) {
+      const contentLength = Number(contentLengthHeader);
+      if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+        return new Response('Payload Too Large', { status: 413, headers: corsHeaders });
+      }
+    }
+
     const url = new URL(request.url);
     let decodedPath;
     try {
