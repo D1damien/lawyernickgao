@@ -329,6 +329,10 @@ syncConfig
 };
 }
 let appData = safeReadStorage() || createDefaultData();
+// 申请持久存储，降低磁盘紧张时浏览器回收 localStorage 的概率
+if (navigator.storage && navigator.storage.persist) {
+navigator.storage.persist().catch(function(){});
+}
 const INIT_ACTIVE_DATE = '2026-11-30';
 let uiState = {
 activeTab: 'week',      // week | calendar | commitments | review | me
