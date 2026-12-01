@@ -133,7 +133,7 @@ input[type="date"]{min-width:0;max-width:100%;}
 .text-\[\#82938B\]{color:#82938B;}
 .text-\[\#B42929\]{color:#B42929;}
 .text-\[\#F3F6F4\]{color:#F3F6F4;}
-/* === 2026-12-01 v14: 松笺格 (Pine & Ledger) Design System === */
+/* === 2026-12-01 v15: 松笺格 (Pine & Ledger) Final Design System === */
 :root {
   --bg-white: #FFFFFF;
   --paper-bg: #FFFFFF;
@@ -188,84 +188,103 @@ em, i, .italic {
 button[data-action="cycle-status"]::after {
   left: -8px;
   right: -4px;
-  top: -8px;
-  bottom: -8px;
+  top: -7px;
+  bottom: -7px;
 }
 
-/* Top Bar */
+/* Top Bar — Single-midline alignment & 375px single-line fit */
 #appHeader {
   background-color: var(--bg-white);
   border-bottom: 1px solid var(--line-base);
-  padding-left: 10px;
-  padding-right: 10px;
+  padding-top: var(--safe-top, 0px);
+  padding-left: 6px;
+  padding-right: 6px;
   padding-bottom: 0;
 }
 .topbar-inner {
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
-  min-height: 46px;
+  height: 40px;
+  min-height: 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 4px;
 }
 .topbar-left {
   display: flex;
   align-items: center;
+  gap: 6px;
   min-width: 0;
-  flex: 1 1 auto;
+  flex-shrink: 0;
 }
 .week-nav-group {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  min-width: 0;
+  gap: 1px;
+  flex-shrink: 0;
 }
 .chevron-btn {
-  width: 22px;
-  height: 22px;
+  width: 14px;
+  height: 24px;
   border-radius: 9999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  line-height: 1;
   color: var(--ink-4);
   background: transparent;
+  flex-shrink: 0;
 }
 .chevron-btn:hover {
   color: var(--ink-2);
 }
 .chevron-btn svg {
-  width: 13px;
-  height: 13px;
+  width: 11px;
+  height: 11px;
   display: block;
 }
 #weekTitle {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
   font-family: inherit;
+  font-size: inherit;
   font-variant-numeric: tabular-nums lining-nums;
-  line-height: 1.2;
+  line-height: 1;
+  letter-spacing: 0;
 }
 .week-title-main {
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--ink-1);
 }
 .week-title-gap {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  width: 6px;
+  overflow: hidden;
   white-space: pre;
-  font-size: 5px;
+  font-size: 4px;
+  line-height: 1;
+  flex-shrink: 0;
 }
 .week-title-range {
-  font-size: 10.5px;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  font-size: 10px;
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
+  line-height: 1;
+  letter-spacing: -0.015em;
   color: var(--ink-2);
 }
 .topbar-sep {
@@ -273,63 +292,96 @@ button[data-action="cycle-status"]::after {
   width: 1px;
   height: 14px;
   background: var(--line-base);
-  margin: 0 18px;
+  margin: 0 14px;
   flex-shrink: 0;
 }
 .topbar-meta {
   display: inline-flex;
   align-items: center;
-  margin-left: 4px;
+  margin-left: 0;
   flex-shrink: 0;
 }
 .total-hours {
-  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  font-size: 10.5px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1;
   color: var(--ink-2);
+  white-space: nowrap;
 }
 .lock-hours-gap {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  width: 4px;
+  overflow: hidden;
   white-space: pre;
-  font-size: 6px;
+  font-size: 3px;
+  line-height: 1;
+  flex-shrink: 0;
 }
 .lock-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 24px;
   padding: 0;
   border: none;
   border-radius: 6px;
   background: transparent;
+  line-height: 1;
   color: var(--pine-deep);
+  flex-shrink: 0;
+}
+#lockIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 .lock-btn:hover {
   opacity: 0.78;
 }
 .lock-btn svg {
-  width: 13px;
-  height: 13px;
+  width: 11.5px;
+  height: 11.5px;
   display: block;
 }
 .view-switcher {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 .view-tab {
-  font-size: 10px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0;
+  border: none;
+  font-size: 9.5px;
   font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  padding: 5px 0;
-  border-bottom: 2px solid transparent;
+  line-height: 1;
+  letter-spacing: 0.03em;
   color: var(--ink-4);
+  white-space: nowrap;
 }
 .view-tab.is-active {
   font-weight: 700;
   color: var(--pine-deep);
-  border-bottom-color: var(--pine);
+}
+.view-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--pine);
 }
 .view-tab:hover:not(.is-active) {
   color: var(--ink-2);
@@ -343,8 +395,16 @@ button[data-action="cycle-status"]::after {
   background-color: var(--bg-white);
 }
 
-/* Matrix Table — Matsugami Four-Level Divider Grammar */
+@media (max-width: 380px) {
+  #matrixScrollContainer {
+    --lane-col-w: 66px !important;
+    --day-col-w: calc((100vw - 66px) / 4) !important;
+  }
+}
+
+/* Matrix Table — Four-Level Divider Grammar & Compact Density (no slack height) */
 .matrix-4plus3-table {
+  min-height: 0;
   border-collapse: collapse;
   background: var(--bg-white);
 }
@@ -372,73 +432,59 @@ button[data-action="cycle-status"]::after {
   border-right: 1px solid var(--line-pink);
 }
 
-/* Row 1: Deadline Row (White + Today Pink) */
+/* Row 1: Deadline Row (Compact; vertically centered; No.1 blank when empty) */
 .matrix-4plus3-table tr.deadline-row th,
 .matrix-4plus3-table tr.deadline-row td {
-  height: 46px;
+  height: 26px;
+  vertical-align: middle;
   border-bottom: 1px solid #E5CFD6;
 }
 .matrix-4plus3-table th.no1-cell {
   position: sticky;
   left: 0;
   z-index: 25;
-  padding: 8px 6px 8px 9px;
+  padding: 4px 4px 4px 7px;
   background-color: var(--bg-white);
-  vertical-align: top;
+  vertical-align: middle;
   cursor: pointer;
 }
-.matrix-4plus3-table th.no1-cell::before {
+.matrix-4plus3-table th.no1-cell.is-empty {
+  padding: 0;
+}
+.matrix-4plus3-table th.no1-cell.has-content::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 8px;
-  bottom: 8px;
+  top: 5px;
+  bottom: 5px;
   width: 3px;
   background: var(--pine);
   border-radius: 0 2px 2px 0;
 }
-.no1-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: 0.03em;
-  color: var(--pine-deep);
-}
-.no1-diamond {
-  width: 4.5px;
-  height: 4.5px;
-  background: var(--pine);
-  transform: rotate(45deg);
-  flex-shrink: 0;
-}
 .no1-content {
-  margin-top: 4px;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.32;
   color: var(--ink-1);
   white-space: normal;
   overflow-wrap: break-word;
 }
 .matrix-4plus3-table tr.deadline-row td.day-col {
   vertical-align: middle;
-  padding: 6px 5px;
+  padding: 4px 4px;
   cursor: pointer;
 }
 .deadline-stack {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 .deadline-item {
   border-left: 1.5px solid #B6C6BE;
-  padding-left: 5px;
-  font-size: 10px;
+  padding-left: 4px;
+  font-size: 9.5px;
   font-weight: 500;
-  line-height: 1.38;
+  line-height: 1.3;
   color: #25342E;
   white-space: normal;
   overflow-wrap: break-word;
@@ -448,21 +494,11 @@ button[data-action="cycle-status"]::after {
   color: var(--urgent);
   font-weight: 600;
 }
-.deadline-urgent-dot {
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  border-radius: 9999px;
-  background: var(--urgent);
-  margin-right: 4px;
-  vertical-align: middle;
-  transform: translateY(-1px);
-}
 
-/* Row 2: DAY Header Row (Light Pink Zone #1, opaque for sticky scroll) */
+/* Row 2: DAY Header Row (Compact — Light Pink Zone #1) */
 .matrix-4plus3-table tr.day-row th {
   background-color: var(--pink-header);
-  height: 34px;
+  height: 28px;
   vertical-align: middle;
   border-bottom: 1.5px solid var(--line-pink-hd);
   border-right: 1px solid #EAD5DC;
@@ -471,12 +507,12 @@ button[data-action="cycle-status"]::after {
   border-right: none;
 }
 .matrix-4plus3-table tr.day-row th.lane-col {
-  padding: 0 6px 0 9px;
+  padding: 0 4px 0 7px;
   border-right: 1px solid #DFC4CD;
   background-color: var(--pink-header);
 }
 .day-corner-label {
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.12em;
@@ -484,7 +520,7 @@ button[data-action="cycle-status"]::after {
 }
 .matrix-4plus3-table tr.day-row th.day-col {
   text-align: center;
-  padding: 0 4px;
+  padding: 0 3px;
   cursor: pointer;
 }
 .matrix-4plus3-table tr.day-row th.day-col.is-fri {
@@ -498,13 +534,13 @@ button[data-action="cycle-status"]::after {
   white-space: nowrap;
 }
 .day-wk {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 500;
   line-height: 1.2;
   color: var(--ink-2);
 }
 .day-md {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.2;
   color: var(--ink-1);
@@ -520,7 +556,7 @@ button[data-action="cycle-status"]::after {
   color: var(--ink-3);
 }
 .matrix-4plus3-table tr.day-row th.is-weekend .day-md {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   color: var(--ink-2);
 }
@@ -531,17 +567,17 @@ button[data-action="cycle-status"]::after {
   box-shadow: inset 0 2.5px 0 0 var(--pine);
 }
 .matrix-4plus3-table tr.day-row th.is-today .day-wk {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   color: var(--pine-deep);
 }
 .matrix-4plus3-table tr.day-row th.is-today .day-md {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--pine-deep);
 }
 
-/* Swimlane Rows (Three-Tier Authority) */
+/* Swimlane Rows (Three-Tier Authority — Compact Vertical Rhythm) */
 .matrix-4plus3-table tbody tr.lane-row td {
   border-bottom: 1px solid var(--line-soft);
 }
@@ -558,15 +594,17 @@ button[data-action="cycle-status"]::after {
   position: sticky;
   left: 0;
   z-index: 15;
-  padding: 10px 6px 10px 9px;
+  padding: 6px 3px 6px 7px;
   background-color: var(--bg-white);
+  background-clip: padding-box;
+  vertical-align: middle;
 }
 .matrix-4plus3-table tr.tier-core td.lane-head::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 10px;
-  bottom: 10px;
+  top: 6px;
+  bottom: 6px;
   width: 3px;
   background: var(--pine);
   border-radius: 0 2px 2px 0;
@@ -575,31 +613,33 @@ button[data-action="cycle-status"]::after {
   content: "";
   position: absolute;
   left: 0;
-  top: 11px;
-  bottom: 11px;
+  top: 7px;
+  bottom: 7px;
   width: 2px;
   background: #9EB0A7;
   border-radius: 0 2px 2px 0;
 }
 .lane-kicker {
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: 0.05em;
-  color: var(--pine);
-  margin-bottom: 2px;
+  letter-spacing: 0.04em;
+  color: var(--urgent);
+  margin-bottom: 1.5px;
 }
 .lane-title-core {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   color: var(--ink-1);
   overflow-wrap: break-word;
 }
 .lane-title-support {
-  font-size: 11px;
+  font-size: 9.8px;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
   color: var(--ink-support);
   overflow-wrap: break-word;
 }
@@ -607,52 +647,52 @@ button[data-action="cycle-status"]::after {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 3px;
-  line-height: 1.35;
+  gap: 2px 3px;
+  line-height: 1.28;
 }
 .lane-title-habit .habit-name {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   color: var(--ink-2);
 }
 .lane-title-habit .habit-freq {
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 400;
   color: var(--ink-3);
 }
 .lane-sub-label {
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--ink-4);
 }
 .lane-meta {
-  margin-top: 6px;
+  margin-top: 4px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
 }
 .lane-hours {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  font-size: 10px;
+  gap: 2.5px;
+  font-size: 9.5px;
   font-weight: 500;
   line-height: 1.2;
   color: var(--ink-3);
 }
 .lane-hours svg {
-  width: 10.5px;
-  height: 10.5px;
+  width: 9.5px;
+  height: 9.5px;
   color: var(--ink-4);
   flex-shrink: 0;
 }
 .lane-add-sub {
   align-self: flex-start;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 400;
   line-height: 1.2;
   color: var(--ink-4);
-  letter-spacing: 0.02em;
-  padding: 1px 0;
+  letter-spacing: 0.01em;
+  padding: 0;
   border-radius: 3px;
 }
 .lane-add-sub:hover {
@@ -661,11 +701,11 @@ button[data-action="cycle-status"]::after {
 .habit-progress {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  max-width: 126px;
+  gap: 3px;
+  max-width: 120px;
 }
 .habit-count {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
   line-height: 1.2;
   color: var(--pine-deep);
@@ -675,7 +715,7 @@ button[data-action="cycle-status"]::after {
   gap: 3px;
 }
 .habit-seg {
-  height: 3.5px;
+  height: 3px;
   border-radius: 999px;
   background: #D5DFDA;
   overflow: hidden;
@@ -691,74 +731,73 @@ button[data-action="cycle-status"]::after {
   border-radius: 999px;
 }
 
-/* Task Cells & Hanging-Indent Task Cards */
+/* Task Cells & Unified Inline-Marker Full-Width Wrap Task Cards */
 .matrix-4plus3-table td.task-cell {
-  padding: 8px 5px 10px 5px;
+  padding: 5px 4px 6px 4px;
+  vertical-align: top;
 }
 .task-stack {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
 }
 .task-card {
-  display: grid;
-  grid-template-columns: 15px 1fr;
-  column-gap: 4px;
-  align-items: start;
-  padding: 1px 0;
-  border-radius: 4px;
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border-radius: 3px;
 }
 .task-card:hover {
   background-color: rgba(27, 39, 34, 0.025);
 }
-.task-marker-slot {
-  width: 15px;
-  height: 17px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 1px;
-  flex-shrink: 0;
+.task-marker-btn {
+  display: inline-block;
+  vertical-align: baseline;
+  padding: 0;
+  margin: 0 3.5px 0 0;
+  border: none;
   background: transparent;
-  border: none;
+  line-height: 1;
+  font-size: inherit;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
 }
-.p1-badge {
-  width: 14px;
-  height: 14px;
-  border: none;
-  border-radius: 3px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #FFFFFF;
-  background: var(--pine);
-}
-.p1-badge svg {
-  width: 9px;
-  height: 9px;
-  display: block;
+.task-marker-btn.is-ring {
+  vertical-align: 0.12em;
+  line-height: 0;
 }
 .todo-ring {
-  width: 6.5px;
-  height: 6.5px;
-  border: 1.5px solid #96A8A0;
+  display: block;
+  width: 5.5px;
+  height: 5.5px;
+  border: 1.25px solid #96A8A0;
   border-radius: 50%;
   background: transparent;
-  display: inline-block;
 }
 .status-glyph {
-  font-size: 12px;
+  display: inline-block;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1;
 }
-.task-body {
-  min-width: 0;
-  cursor: pointer;
+.status-glyph.is-in-progress {
+  color: var(--pine);
+}
+.status-glyph.is-done {
+  color: var(--ink-3);
+}
+.status-glyph.is-migrated {
+  color: #7A8B83;
+}
+.status-glyph.is-cancelled {
+  color: #95A59D;
 }
 .task-title {
+  display: block;
   font-size: 11px;
   font-weight: 500;
-  line-height: 1.44;
+  line-height: 1.35;
   color: var(--ink-1);
   overflow-wrap: break-word;
   word-break: break-word;
@@ -782,19 +821,20 @@ tr.tier-habit .task-title {
   color: var(--ink-3);
 }
 .task-carry {
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--ink-3);
   margin-left: 2px;
 }
 .task-note {
-  margin-top: 4px;
-  padding-left: 5px;
+  margin-top: 2.5px;
+  padding-left: 4.5px;
   border-left: 1.5px solid #D8E2DD;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 400;
-  line-height: 1.38;
+  line-height: 1.3;
   color: var(--ink-3);
   overflow-wrap: break-word;
+  word-break: break-word;
 }
 td.is-today .task-note {
   border-left-color: #E3C6CF;
@@ -803,22 +843,22 @@ td.is-today .task-note {
   color: var(--ink-4);
 }
 .task-meta-row {
-  margin-top: 4px;
-  display: inline-flex;
+  margin-top: 3px;
+  display: flex;
   align-items: center;
-  gap: 7px;
-  line-height: 1.2;
+  gap: 5px;
+  line-height: 1.15;
 }
 .task-hours {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 500;
-  line-height: 1.2;
-  color: #7F9088;
+  line-height: 1.15;
+  color: var(--ink-4);
 }
 .task-metric {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
   color: var(--pine);
 }
 
@@ -826,6 +866,9 @@ td.is-today .task-note {
 #bottomNav {
   background-color: var(--bg-white);
   border-top: 1px solid var(--line-base);
+}
+.bottom-nav-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .bottom-nav-inner {
   width: 100%;
@@ -835,12 +878,14 @@ td.is-today .task-note {
   grid-template-columns: repeat(5, 1fr);
 }
 .nav-tab {
-  min-height: 44px;
+  min-height: 42px;
+  height: 42px;
   font-size: 9.5px;
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--ink-4);
+  white-space: nowrap;
 }
 .nav-tab.is-active {
   font-weight: 700;
@@ -849,9 +894,22 @@ td.is-today .task-note {
 .nav-tab .nav-indicator {
   top: -1px;
   height: 2px;
-  width: 36px;
+  width: 34px;
   border-radius: 0;
   background-color: var(--pine);
+}
+
+/* Floating Action Button */
+#fabAddTask {
+  width: 40px;
+  height: 40px;
+  right: 12px;
+  bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 5px 14px rgba(17, 91, 62, 0.24), 0 2px 4px rgba(17, 91, 62, 0.12);
+}
+#fabAddTask svg {
+  width: 18px;
+  height: 18px;
 }
 
 /* Tablet & Desktop Scale (>= 768px / >= 1024px) */
@@ -861,28 +919,38 @@ td.is-today .task-note {
     padding-right: 24px;
   }
   .topbar-inner {
-    height: 60px;
+    height: 52px;
+    min-height: 52px;
+  }
+  .topbar-left {
+    gap: 0;
   }
   .week-nav-group {
     gap: 8px;
     margin-left: -6px;
   }
   .chevron-btn {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 30px;
   }
   .chevron-btn svg {
     width: 14px;
     height: 14px;
   }
   .week-title-main {
-    font-size: 20px;
+    height: 30px;
+    font-size: 19px;
+    letter-spacing: -0.01em;
   }
   .week-title-gap {
-    font-size: 14.5px;
+    height: 30px;
+    width: 16px;
+    font-size: 10px;
   }
   .week-title-range {
-    font-size: 14.5px;
+    height: 30px;
+    font-size: 14px;
+    letter-spacing: 0.01em;
   }
   .topbar-sep {
     display: inline-block;
@@ -891,24 +959,34 @@ td.is-today .task-note {
     margin-left: 0;
   }
   .total-hours {
+    height: 30px;
     font-size: 13px;
   }
   .lock-hours-gap {
-    font-size: 10px;
+    height: 30px;
+    width: 10px;
+    font-size: 9px;
+  }
+  .lock-btn {
+    width: 22px;
+    height: 30px;
+  }
+  .lock-btn svg {
+    width: 13px;
+    height: 13px;
   }
   .view-switcher {
-    gap: 24px;
+    gap: 22px;
   }
   .view-tab {
+    height: 30px;
     font-size: 11.5px;
     letter-spacing: 0.1em;
-    padding: 6px 0;
-  }
-  .bottom-nav-safe {
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding: 0;
   }
   .nav-tab {
-    height: 54px;
+    min-height: 48px;
+    height: 48px;
     font-size: 11px;
     letter-spacing: 0.1em;
   }
@@ -948,173 +1026,169 @@ td.is-today .task-note {
   }
   .matrix-4plus3-table tr.deadline-row th,
   .matrix-4plus3-table tr.deadline-row td {
-    height: 64px;
+    height: 36px;
   }
   .matrix-4plus3-table th.no1-cell {
-    padding: 13px 14px 12px 18px;
+    padding: 6px 12px 6px 15px;
   }
-  .matrix-4plus3-table th.no1-cell::before {
-    top: 10px;
-    bottom: 10px;
+  .matrix-4plus3-table th.no1-cell.is-empty {
+    padding: 0;
   }
-  .no1-label {
-    gap: 6px;
-    font-size: 12.5px;
-    letter-spacing: 0.05em;
-  }
-  .no1-diamond {
-    width: 5px;
-    height: 5px;
+  .matrix-4plus3-table th.no1-cell.has-content::before {
+    top: 6px;
+    bottom: 6px;
   }
   .no1-content {
-    margin-top: 6px;
-    font-size: 13px;
-    line-height: 1.45;
+    font-size: 12.5px;
+    line-height: 1.4;
   }
   .matrix-4plus3-table tr.deadline-row td.day-col {
-    padding: 10px 12px;
+    padding: 6px 10px;
+  }
+  .deadline-stack {
+    gap: 4px;
   }
   .deadline-item {
-    padding-left: 8px;
-    font-size: 12.5px;
-    line-height: 1.45;
+    border-left-width: 2px;
+    padding-left: 7px;
+    font-size: 12px;
+    line-height: 1.38;
   }
   .matrix-4plus3-table tr.day-row th {
-    height: 44px;
+    height: 36px;
   }
   .matrix-4plus3-table tr.day-row th.lane-col {
-    padding: 0 14px 0 18px;
+    padding: 0 12px 0 15px;
   }
   .day-corner-label {
-    font-size: 10.5px;
+    font-size: 10px;
     letter-spacing: 0.14em;
   }
   .matrix-4plus3-table tr.day-row th.day-col {
-    padding: 0 8px;
+    padding: 0 6px;
   }
   .day-hd-inner {
     gap: 5px;
   }
   .day-wk {
-    font-size: 12px;
-  }
-  .day-md {
-    font-size: 13.5px;
-  }
-  .matrix-4plus3-table tr.day-row th.is-weekend .day-md {
-    font-size: 13px;
-  }
-  .matrix-4plus3-table tr.day-row th.is-today .day-wk {
-    font-size: 13px;
-  }
-  .matrix-4plus3-table tr.day-row th.is-today .day-md {
-    font-size: 14px;
-  }
-  .matrix-4plus3-table td.lane-head {
-    padding: 16px 14px 16px 18px;
-  }
-  .matrix-4plus3-table tr.tier-core td.lane-head::before {
-    top: 14px;
-    bottom: 14px;
-  }
-  .matrix-4plus3-table tr.tier-support td.lane-head::before {
-    top: 15px;
-    bottom: 15px;
-  }
-  .lane-kicker {
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    margin-bottom: 4px;
-  }
-  .lane-title-core {
-    font-size: 14px;
-    line-height: 1.38;
-    word-break: keep-all;
-  }
-  .lane-title-support {
-    font-size: 13.5px;
-    line-height: 1.4;
-  }
-  .lane-title-habit {
-    gap: 5px;
-    line-height: 1.4;
-  }
-  .lane-title-habit .habit-name {
-    font-size: 13px;
-  }
-  .lane-title-habit .habit-freq {
     font-size: 11.5px;
   }
+  .day-md {
+    font-size: 13px;
+  }
+  .matrix-4plus3-table tr.day-row th.is-weekend .day-md {
+    font-size: 12.5px;
+  }
+  .matrix-4plus3-table tr.day-row th.is-today .day-wk {
+    font-size: 12.5px;
+  }
+  .matrix-4plus3-table tr.day-row th.is-today .day-md {
+    font-size: 13.5px;
+  }
+  .matrix-4plus3-table td.lane-head {
+    padding: 10px 12px 10px 15px;
+  }
+  .matrix-4plus3-table tr.tier-core td.lane-head::before {
+    top: 9px;
+    bottom: 9px;
+  }
+  .matrix-4plus3-table tr.tier-support td.lane-head::before {
+    top: 10px;
+    bottom: 10px;
+  }
+  .lane-kicker {
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    margin-bottom: 3px;
+  }
+  .lane-title-core {
+    font-size: 13.5px;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  .lane-title-support {
+    font-size: 13px;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  .lane-title-habit {
+    gap: 4px;
+    line-height: 1.35;
+  }
+  .lane-title-habit .habit-name {
+    font-size: 12.5px;
+  }
+  .lane-title-habit .habit-freq {
+    font-size: 11px;
+  }
   .lane-meta {
-    margin-top: 10px;
-    gap: 7px;
+    margin-top: 6px;
+    gap: 4px;
   }
   .lane-hours {
     gap: 4px;
-    font-size: 11.5px;
+    font-size: 11px;
   }
   .lane-hours svg {
-    width: 11.5px;
-    height: 11.5px;
+    width: 11px;
+    height: 11px;
   }
   .lane-add-sub {
     font-size: 11px;
   }
-  .habit-progress {
-    gap: 5px;
-  }
   .habit-count {
-    font-size: 11.5px;
+    font-size: 11px;
   }
-  .habit-bar-segments {
-    gap: 4px;
+  .habit-seg {
+    height: 3.5px;
   }
   .matrix-4plus3-table td.task-cell {
-    padding: 14px 12px 16px 11px;
+    padding: 9px 10px 10px 10px;
   }
   .task-stack {
-    gap: 14px;
+    gap: 7px;
   }
-  .task-card {
-    grid-template-columns: 17px 1fr;
-    column-gap: 7px;
-  }
-  .task-marker-slot {
-    width: 17px;
-    height: 21px;
-  }
-  .p1-badge {
-    width: 17px;
-    height: 17px;
-  }
-  .p1-badge svg {
-    width: 11px;
-    height: 11px;
+  .task-marker-btn {
+    margin-right: 4.5px;
   }
   .todo-ring {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
+    border-width: 1.3px;
   }
   .status-glyph {
-    font-size: 13px;
+    font-size: 12px;
   }
   .task-title {
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 12.5px;
+    line-height: 1.42;
+  }
+  .task-carry {
+    font-size: 10.5px;
   }
   .task-note {
-    margin-top: 6px;
-    padding-left: 7px;
-    font-size: 11.5px;
-    line-height: 1.48;
+    margin-top: 3.5px;
+    padding-left: 6px;
+    font-size: 11px;
+    line-height: 1.38;
   }
   .task-meta-row {
-    margin-top: 5px;
-    gap: 8px;
+    margin-top: 3px;
+    gap: 7px;
   }
   .task-hours,
   .task-metric {
     font-size: 11px;
+  }
+  #fabAddTask {
+    width: 44px;
+    height: 44px;
+    right: 24px;
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+  }
+  #fabAddTask svg {
+    width: 19px;
+    height: 19px;
   }
 }
 </style></head><body class="app-shell flex flex-col bg-white text-[#1B2722] select-none overflow-hidden"><header id="appHeader" class="top-safe shrink-0 z-30 bg-white border-b border-[#D3DDD8]"><div class="topbar-inner"><div class="topbar-left"><div class="week-nav-group"><button id="btnPrevWeek" type="button" title="上一周" class="chevron-btn active:scale-95 transition shrink-0"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><h1 id="weekTitle" class="week-heading">W49</h1><button id="btnNextWeek" type="button" title="下一周" class="chevron-btn active:scale-95 transition shrink-0"><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div><span class="topbar-sep" aria-hidden="true"></span><span class="topbar-meta"><span id="weekTotalHours" title="当周总预估时长" class="total-hours shrink-0"></span><span class="lock-hours-gap">&nbsp;&nbsp;&nbsp;&nbsp;</span><button id="btnToggleLock" type="button" title="锁定/解锁本周承诺" class="lock-btn transition shrink-0"><span id="lockIconWrap"></span></button></span></div><div id="viewModeSwitcher" class="view-switcher shrink-0"><button type="button" data-view="today" class="view-tab transition">TODAY</button><button type="button" data-view="week" class="view-tab transition">WEEK</button><button type="button" data-view="day" class="view-tab transition">DAY</button></div></div></header><main id="mainContent" class="flex-1 min-h-0 w-full overflow-hidden flex flex-col"></main><button id="fabAddTask" type="button" title="快速记录任务" class="fixed right-2.5 bottom-12 sm:right-5 sm:bottom-14 z-30 w-9 h-9 rounded-full bg-[#1A7F58] text-white shadow-lg shadow-[#1A7F58]/30 flex items-center justify-center hover:bg-[#115B3E] active:scale-95 transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg></button><nav id="bottomNav" class="bottom-nav-safe shrink-0 z-30 bg-white border-t border-[#D3DDD8]"><div class="bottom-nav-inner"><button type="button" data-tab="week" class="nav-tab relative flex flex-col items-center justify-center transition"><span class="nav-indicator absolute top-0 opacity-0 transition-opacity"></span><span>MY WEEK</span></button><button type="button" data-tab="calendar" class="nav-tab relative flex flex-col items-center justify-center transition"><span class="nav-indicator absolute top-0 opacity-0 transition-opacity"></span><span>CALENDAR</span></button><button type="button" data-tab="commitments" class="nav-tab relative flex flex-col items-center justify-center transition"><span class="nav-indicator absolute top-0 opacity-0 transition-opacity"></span><span>COMMITMENTS</span></button><button type="button" data-tab="review" class="nav-tab relative flex flex-col items-center justify-center transition"><span class="nav-indicator absolute top-0 opacity-0 transition-opacity"></span><span>REVIEW</span></button><button type="button" data-tab="me" class="nav-tab relative flex flex-col items-center justify-center transition"><span class="nav-indicator absolute top-0 opacity-0 transition-opacity"></span><span>ME</span></button></div></nav><div id="modalOverlay" class="hidden fixed inset-0 z-50 bg-black/35 flex items-end sm:items-center justify-center p-0 sm:p-4"><div id="modalSheet" class="animate-slide-up w-full sm:max-w-md bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl border border-[#D3DDD8] max-h-[88dvh] overflow-y-auto"></div></div><div id="confirmOverlay" class="hidden fixed inset-0 bg-black/35 flex items-end sm:items-center justify-center p-0 sm:p-4" style="z-index:60;"><div id="confirmSheet" class="animate-slide-up w-full sm:max-w-md bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl border border-[#D3DDD8] max-h-[88dvh] overflow-y-auto"></div></div><div id="toast" class="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-16 z-50 px-3.5 py-1.5 rounded-2xl bg-[#1B2722] text-[#F3F6F4] text-xs font-medium shadow-lg opacity-0 transition-opacity duration-200 whitespace-normal" style="z-index:70;">
@@ -1882,7 +1956,6 @@ ind.classList.toggle('opacity-0', !isActive);
 const fab = document.getElementById('fabAddTask');
 fab.style.display = (uiState.activeTab === 'week' || uiState.activeTab === 'calendar') ? 'flex' : 'none';
 }
-const FLAG_BADGE_SVG = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.8 2.4v11.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.4 2.9h8.1c.48 0 .74.55.44.93L11.3 5.9l1.64 2.07c.3.38.04.93-.44.93H4.4V2.9z" fill="currentColor"/></svg>';
 const CLOCK_META_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9.5 2h5"/></svg>';
 function renderTaskCardHtml(task, compact = true) {
 const meta = STATUS_META[task.status] || STATUS_META.todo;
@@ -1893,19 +1966,17 @@ const hoursNum = safeNum(task.hours);
 const carryText = task.carryOverFromWeek ? `(${task.carryOverFromWeek}结转)` : '';
 const hasPriority = Boolean(task.priorityTag && String(task.priorityTag).trim());
 let markerHtml = '';
-if (task.status === 'todo') {
-markerHtml = hasPriority
-? `<span class="p1-badge" aria-label="优先事项 ${escapeHtml(task.priorityTag)}">${FLAG_BADGE_SVG}</span>`
-: `<span class="todo-ring" aria-hidden="true"></span>`;
-} else if (task.status === 'in_progress') {
-markerHtml = `<span class="status-glyph text-[#1A7F58]">◐</span>`;
+let isTodoRing = false;
+if (task.status === 'in_progress') {
+markerHtml = `<span class="status-glyph is-in-progress">◐</span>`;
 } else if (task.status === 'done') {
-markerHtml = `<span class="status-glyph text-[#5F7169]">✓</span>`;
+markerHtml = `<span class="status-glyph is-done">✓</span>`;
 } else if (task.status === 'migrated') {
-markerHtml = `<span class="status-glyph text-[#7A8B83]">→</span>`;
+markerHtml = `<span class="status-glyph is-migrated">→</span>`;
 } else if (task.status === 'cancelled') {
-markerHtml = `<span class="status-glyph text-[#82938B]">×</span>`;
+markerHtml = `<span class="status-glyph is-cancelled">×</span>`;
 } else {
+isTodoRing = true;
 markerHtml = `<span class="todo-ring" aria-hidden="true"></span>`;
 }
 const titleStatusClass = task.status === 'in_progress'
@@ -1924,24 +1995,17 @@ const hasMetaRow = Boolean(hoursSpan || metricSpan || agentDot);
 const statusTitle = task.status === 'migrated'
 ? '已顺延任务（只读，请操作顺延后的新任务）'
 : `点击切换状态（当前：${escapeHtml(meta.label)}${hasPriority ? ' · 优先 ' + escapeHtml(task.priorityTag) : ''}）`;
+const markerBtnHtml = `<button type="button" data-action="cycle-status" data-task-id="${safeTaskId}" title="${statusTitle}" class="task-marker-btn${isTodoRing ? ' is-ring' : ''}">${markerHtml}</button>`;
 return `
 <div
 draggable="${canDrag ? 'true' : 'false'}"
 data-task-id="${safeTaskId}"
+data-action="edit-task"
 class="task-card cursor-pointer"
 >
-<button
-type="button"
-data-action="cycle-status"
-data-task-id="${safeTaskId}"
-title="${statusTitle}"
-class="task-marker-slot"
->${markerHtml}</button>
-<div data-action="edit-task" data-task-id="${safeTaskId}" class="task-body">
-<div class="task-title${titleStatusClass}">${escapeHtml(task.title)}${carryText ? `<span class="task-carry">${escapeHtml(carryText)}</span>` : ''}</div>
+<div class="task-title${titleStatusClass}">${markerBtnHtml}${escapeHtml(task.title)}${carryText ? `<span class="task-carry">${escapeHtml(carryText)}</span>` : ''}</div>
 ${task.progressNote ? `<div class="task-note${task.status === 'done' ? ' is-done' : ''}">${escapeHtml(task.progressNote)}</div>` : ''}
 ${hasMetaRow ? `<div class="task-meta-row">${hoursSpan}${metricSpan}${agentDot}</div>` : ''}
-</div>
 </div>
 `;
 }
@@ -2026,7 +2090,8 @@ const title = String(c.title || '').trim();
 if (tier === 'core') {
 const colonMatch = title.match(/^([^：:]+)[：:]\s*(.+)$/);
 if (colonMatch) {
-return `<div class="lane-kicker">${escapeHtml(colonMatch[1])}</div><div class="lane-title-core">${escapeHtml(colonMatch[2])}</div>`;
+const kickerDisplay = colonMatch[1].trim().replace(/^核心\s*/, 'Key ').trim();
+return `<div class="lane-kicker">${escapeHtml(kickerDisplay)}</div><div class="lane-title-core">${escapeHtml(colonMatch[2])}</div>`;
 }
 return `<div class="lane-title-core">${escapeHtml(title)}</div>`;
 }
@@ -2132,10 +2197,11 @@ class="absolute right-0.5 bottom-0.5 z-10 w-4 h-4 rounded flex items-center just
 }
 });
 const renderEventItems = (evs) => `<div class="deadline-stack">${evs.map(e => e.urgent
-? `<div class="deadline-item is-urgent"><span class="deadline-urgent-dot" aria-hidden="true"></span>${escapeHtml(e.title)}</div>`
+? `<div class="deadline-item is-urgent">${escapeHtml(e.title)}</div>`
 : `<div class="deadline-item">${escapeHtml(e.title)}</div>`
 ).join('')}</div>`;
 const topInfo = getWeekTopPriority(weekId);
+const hasTopPriority = Boolean(topInfo.text);
 return `
 <div id="matrixScrollContainer" class="thin-scroll flex-1 min-h-0 overflow-auto bg-white">
 <table class="matrix-4plus3-table">
@@ -2145,10 +2211,7 @@ ${days.map(() => `<col class="col-day" />`).join('')}
 </colgroup>
 <thead class="sticky-head">
 <tr class="deadline-row">
-<th data-action="edit-top-priority" data-week-id="${escapeHtml(weekId)}" title="点击设置本周 No.1" class="sticky-col lane-col no1-cell">
-<div class="no1-label"><span class="no1-diamond" aria-hidden="true"></span><span>本周 No.1</span></div>
-${topInfo.text ? `<div class="no1-content">${escapeHtml(topInfo.text)}</div>` : ''}
-</th>
+<th data-action="edit-top-priority" data-week-id="${escapeHtml(weekId)}" title="点击设置本周 No.1" aria-label="${hasTopPriority ? `本周 No.1：${escapeHtml(topInfo.text)}` : '本周 No.1（空白，点击设置）'}" class="sticky-col lane-col no1-cell ${hasTopPriority ? 'has-content' : 'is-empty'}">${hasTopPriority ? `<div class="no1-content">${escapeHtml(topInfo.text)}</div>` : ''}</th>
 ${days.map((d, dIdx) => {
 const isToday = d === uiState.activeDate;
 const isFri = dIdx === 4;
