@@ -384,6 +384,7 @@ navigator.storage.persist().catch(function(){});
 }
 const INIT_ACTIVE_DATE = '2026-11-30';
 const BOOT_TODAY = formatDateStr(new Date());
+let realTodayTracked = BOOT_TODAY; // 跨午夜滚动检测：上次已知的真实今天
 let uiState = {
 activeTab: 'week',      // week | calendar | commitments | review | me
 viewMode: 'week',       // today | week | day
@@ -2337,7 +2338,7 @@ render();
 document.querySelectorAll('.nav-tab').forEach(btn => {
 btn.addEventListener('click', () => {
 uiState.activeTab = btn.dataset.tab;
-render();
+if (!maybeRollToToday()) render();
 });
 });
 document.getElementById('fabAddTask').addEventListener('click', () => {
@@ -2375,9 +2376,59 @@ if (appData.syncConfig && appData.syncConfig.autoSync && isSyncConfigured()) {
 syncWithJianguoyun('auto');
 }
 }
+function scrollMatrixToActiveDate(behavior) {
+const container = document.getElementById('matrixScrollContainer');
+if (!container) return;
+const header = container.querySelector(`[data-action="set-active-date"][data-date="${uiState.activeDate}"]`);
+if (!header) return;
+const laneW = parseFloat(getComputedStyle(container).getPropertyValue('--lane-col-w')) || 76;
+// 矩阵只有两个吸附停靠位（前4天 / 后3天，与 btnScrollFirst4/btnScrollLast3 一致）：
+// 高亮列已完整可见就不动；不可见时滚到它所在的那一屏
+const left = header.offsetLeft;
+const right = left + header.offsetWidth;
+const viewLeft = container.scrollLeft + laneW;
+const viewRight = container.scrollLeft + container.clientWidth;
+if (left >= viewLeft && right <= viewRight) return;
+const dayIdx = typeof header.cellIndex === 'number' ? header.cellIndex - 1 : 0;
+const target = dayIdx >= 3 ? container.scrollWidth : 0;
+if (Math.abs(container.scrollLeft - target) > 2) {
+container.scrollTo({ left: target, behavior: behavior || 'auto' });
+}
+}
+function scheduleScrollToActiveDate(behavior) {
+// 布局/列宽在首开后还会稳定一小段时间，分三次尝试（函数本身幂等：已可见就不滚）
+if (typeof requestAnimationFrame === 'function') {
+requestAnimationFrame(() => requestAnimationFrame(() => scrollMatrixToActiveDate(behavior)));
+} else {
+scrollMatrixToActiveDate(behavior);
+}
+setTimeout(() => scrollMatrixToActiveDate(behavior), 200);
+setTimeout(() => scrollMatrixToActiveDate(behavior), 500);
+}
+function maybeRollToToday() {
+const nowToday = formatDateStr(new Date());
+if (nowToday === realTodayTracked) return false;
+// 只在周视图/日历页、且没有弹窗打开时滚动，避免冲掉 ME/复盘/承诺页未保存的输入；条件不满足时不更新 realTodayTracked，下次回到前台/切页时重试
+if (uiState.activeTab !== 'week' && uiState.activeTab !== 'calendar') return false;
+const modalOverlay = document.getElementById('modalOverlay');
+const confirmOverlay = document.getElementById('confirmOverlay');
+if ((modalOverlay && !modalOverlay.classList.contains('hidden')) || (confirmOverlay && !confirmOverlay.classList.contains('hidden'))) return false;
+// 用户已手动翻到别的日期（高亮日不是昨天的真实今天）时不打扰
+if (uiState.activeDate !== realTodayTracked) { realTodayTracked = nowToday; return false; }
+realTodayTracked = nowToday;
+uiState.activeDate = nowToday;
+uiState.currentMonday = getMondayOf(nowToday);
+uiState.calendarMonth = nowToday.slice(0, 7);
+ensureWeek(uiState.currentMonday);
+render();
+scheduleScrollToActiveDate('smooth');
+showToast(`已切换到今天：${formatShortMD(nowToday)}`);
+return true;
+}
 document.addEventListener('visibilitychange', () => {
-if (document.visibilityState === 'visible') triggerAutoSyncIfReady();
+if (document.visibilityState === 'visible') { maybeRollToToday(); triggerAutoSyncIfReady(); }
 });
+window.addEventListener('focus', () => { maybeRollToToday(); });
 window.addEventListener('online', () => {
 triggerAutoSyncIfReady();
 });
@@ -2393,6 +2444,7 @@ window._syncMatrixColumnWidths();
 });
 try {
 render();
+scheduleScrollToActiveDate('auto');
 if (pendingBootWarning) {
 showToast(pendingBootWarning, 5000);
 pendingBootWarning = null;
