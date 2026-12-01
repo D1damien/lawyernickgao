@@ -383,14 +383,15 @@ if (navigator.storage && navigator.storage.persist) {
 navigator.storage.persist().catch(function(){});
 }
 const INIT_ACTIVE_DATE = '2026-11-30';
+const BOOT_TODAY = formatDateStr(new Date());
 let uiState = {
 activeTab: 'week',      // week | calendar | commitments | review | me
 viewMode: 'week',       // today | week | day
 reviewSubTab: 'rollover', // rollover | summary（窄屏一屏切换）
 meSubTab: 'drive',        // drive | backup（窄屏一屏切换）
-currentMonday: getMondayOf(INIT_ACTIVE_DATE),
-activeDate: INIT_ACTIVE_DATE,
-calendarMonth: INIT_ACTIVE_DATE.slice(0, 7),
+currentMonday: getMondayOf(BOOT_TODAY),
+activeDate: BOOT_TODAY,
+calendarMonth: BOOT_TODAY.slice(0, 7),
 dragTaskId: null
 };
 let autoSyncTimer = null;
