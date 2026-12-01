@@ -277,9 +277,16 @@ const range = sMonth === eMonth
 : `${sMonth} ${start.getDate()}–${eMonth} ${end.getDate()}`;
 return { weekId, year, shortWeek, range };
 }
+function formatWeekTitleCN(mondayStr) {
+const weekId = getWeekIdFromMonday(mondayStr);
+const year = weekId.slice(0, 4);
+const wn = parseInt(weekId.slice(6), 10);
+const start = parseDateStr(mondayStr);
+const end = parseDateStr(addDays(mondayStr, 6));
+return `${year}年第${wn}周      ${start.getMonth() + 1}月${start.getDate()}日-${end.getMonth() + 1}月${end.getDate()}日`;
+}
 function formatWeekRangeTitle(mondayStr) {
-const { weekId, range } = formatWeekRangeParts(mondayStr);
-return `${weekId} · ${range}`;
+return formatWeekTitleCN(mondayStr);
 }
 function safeNum(val) {
 if (val === '' || val === null || val === undefined) return null;
@@ -862,9 +869,9 @@ if (e.target.id === 'confirmOverlay') closeConfirmModal();
 function renderChrome() {
 const week = ensureWeek(uiState.currentMonday);
 const titleEl = document.getElementById('weekTitle');
-const titleParts = formatWeekRangeParts(uiState.currentMonday);
-titleEl.title = `${titleParts.weekId} · ${titleParts.range}`;
-titleEl.innerHTML = `${titleParts.year ? `<span class="week-year-prefix">${escapeHtml(titleParts.year)}-</span>` : ''}${escapeHtml(titleParts.shortWeek)} · ${escapeHtml(titleParts.range)}`;
+const cnTitle = formatWeekTitleCN(uiState.currentMonday);
+titleEl.title = cnTitle;
+titleEl.innerHTML = escapeHtml(cnTitle).replace(/ {6}/g, '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;');
 const lockWrap = document.getElementById('lockIconWrap');
 const lockLabel = document.getElementById('lockLabel');
 if (week.isLocked) {
@@ -1023,6 +1030,11 @@ class="absolute right-0.5 bottom-0.5 z-10 w-4 h-4 rounded flex items-center just
 `;
 }
 });
+const renderEventSpans = (evs) => evs.map(e => e.urgent
+? `<span class="inline-flex items-center gap-0.5 text-[#B42929] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-[#D63333] shrink-0"></span>${escapeHtml(e.title).replace(/^(.*?)（/, '$1<br>（')}</span>`
+: `<span class="text-[#1B2722] font-medium">${escapeHtml(e.title).replace(/^(.*?)（/, '$1<br>（')}</span>`
+).join(' · ');
+const mondayEvents = appData.events.filter(ev => ev.date === days[0]);
 return `
 <div id="matrixScrollContainer" class="thin-scroll flex-1 min-h-0 overflow-auto bg-white">
 <table class="matrix-4plus3-table">
@@ -1032,23 +1044,19 @@ ${days.map(() => `<col class="col-day" />`).join('')}
 </colgroup>
 <thead class="sticky-head">
 <tr class="border-b-2 border-[#D3DDD8] bg-[#F7F9F8]">
-<th style="border-left:3px solid #D63333;" class="sticky-col bg-[#F3F6F4] text-left align-middle px-2 py-2 text-[10px] font-extrabold tracking-wider text-[#B42929] leading-tight border-r border-[#D3DDD8]">
-期限红线
+<th data-action="edit-events" data-date="${days[0]}" title="编辑周一的期限/事项" style="border-left:3px solid #D63333;" class="sticky-col bg-[#F3F6F4] text-left align-middle px-2 py-2 leading-tight border-r border-[#D3DDD8] cursor-pointer hover:bg-[#E5ECE8]">
+<div class="whitespace-normal break-words text-[10px] leading-snug">
+${mondayEvents.length > 0 ? renderEventSpans(mondayEvents) : ''}
+</div>
 </th>
 ${days.map(d => {
 const isToday = d === uiState.activeDate;
-const dayEvents = appData.events.filter(ev => ev.date === d);
+const dayEvents = d === days[0] ? [] : appData.events.filter(ev => ev.date === d);
 const hasUrgent = dayEvents.some(ev => ev.urgent);
 return `
 <td data-action="edit-events" data-date="${d}" class="align-middle px-1.5 py-2 border-r cursor-pointer hover:bg-[#E5ECE8] ${isToday ? 'border-[#B6D8C7] bg-[#D9EBE0] today-col-cell' : 'border-[#DCE4E0] bg-[#F7F9F8]'}">
 <div class="whitespace-normal break-words text-[10px] leading-snug">
-${dayEvents.length > 0
-? dayEvents.map(e => e.urgent
-? `<span class="inline-flex items-center gap-0.5 text-[#B42929] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-[#D63333] shrink-0"></span>${escapeHtml(e.title).replace(/^(.*?)（/, '$1<br>（')}</span>`
-: `<span class="text-[#1B2722] font-medium">${escapeHtml(e.title).replace(/^(.*?)（/, '$1<br>（')}</span>`
-).join(' · ')
-: ''
-}
+${dayEvents.length > 0 ? renderEventSpans(dayEvents) : ''}
 </div>
 </td>
 `;
