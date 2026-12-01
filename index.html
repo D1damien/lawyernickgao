@@ -348,10 +348,10 @@ const events = [
 { id: 'e3', date: '2026-12-27', title: '红线：4周闭环结算（成品≥3 / 触达≥6）', urgent: true }
 ];
 const weeks = {
-[w49]: { weekId: w49, monday: w49Monday, isLocked: true, reviewSummary: '' },
-[w50]: { weekId: w50, monday: w50Monday, isLocked: false, reviewSummary: '' },
-[w51]: { weekId: w51, monday: w51Monday, isLocked: false, reviewSummary: '' },
-[w52]: { weekId: w52, monday: w52Monday, isLocked: false, reviewSummary: '' }
+[w49]: { weekId: w49, monday: w49Monday, isLocked: true, reviewSummary: '', topPriority: '' },
+[w50]: { weekId: w50, monday: w50Monday, isLocked: false, reviewSummary: '', topPriority: '' },
+[w51]: { weekId: w51, monday: w51Monday, isLocked: false, reviewSummary: '', topPriority: '' },
+[w52]: { weekId: w52, monday: w52Monday, isLocked: false, reviewSummary: '', topPriority: '' }
 };
 return {
 updatedAt: 0,
@@ -815,7 +815,7 @@ setTimeout(() => { syncWithJianguoyun('auto'); }, 300);
 function ensureWeek(mondayStr) {
 const weekId = getWeekIdFromMonday(mondayStr);
 if (!appData.weeks[weekId]) {
-appData.weeks[weekId] = { weekId, monday: mondayStr, isLocked: false, reviewSummary: '' };
+appData.weeks[weekId] = { weekId, monday: mondayStr, isLocked: false, reviewSummary: '', topPriority: '' };
 appData.commitments
 .filter(c => !c.archived && c.type === 'daily_habit' && c.habitTemplateTitle)
 .forEach(c => {
@@ -957,6 +957,59 @@ const raw = appData.tasks
 .reduce((sum, t) => sum + safeNum(t.hours), 0);
 return Math.round(raw * 10) / 10;
 }
+function getAutoTopPriority(weekId) {
+const order = {};
+appData.commitments.forEach(c => { order[c.id] = c.sortOrder || 0; });
+const cands = appData.tasks.filter(t => t.weekId === weekId && t.status !== 'migrated' && t.status !== 'cancelled');
+if (cands.length === 0) return '';
+const byDateThenLane = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : (order[a.commitmentId] || 0) - (order[b.commitmentId] || 0));
+const prio = cands.filter(t => (t.priorityTag || '').includes('1')).sort(byDateThenLane);
+if (prio.length > 0) return prio[0].title;
+return cands.slice().sort(byDateThenLane)[0].title;
+}
+function getWeekTopPriority(weekId) {
+const wk = appData.weeks[weekId];
+const manual = wk && typeof wk.topPriority === 'string' ? wk.topPriority.trim() : '';
+if (manual) return { text: manual, isAuto: false };
+return { text: getAutoTopPriority(weekId), isAuto: true };
+}
+function openTopPriorityModal(weekId) {
+const wk = ensureWeek(uiState.currentMonday);
+const manual = typeof wk.topPriority === 'string' ? wk.topPriority : '';
+const autoText = getAutoTopPriority(weekId);
+openModal(`
+<div class="p-4 space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold text-[#115B3E]">本周 No.1 · 最重要的一件事</h3>
+<button type="button" id="tpClose" class="text-[#8E837D] text-lg px-2">×</button>
+</div>
+<div class="space-y-2 text-xs">
+<label class="block text-[10px] font-semibold text-[#5F7169]">手动填写（留空则自动取本周第一个【1】优先事项）</label>
+<textarea id="tpInput" rows="3" placeholder="如：把核心1成品发出去" class="w-full rounded-xl bg-white border border-[#D3DDD8] px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#1A7F58]">${escapeHtml(manual)}</textarea>
+${autoText ? `<div class="rounded-xl bg-[#E2F0E8] border border-[#B6D8C7] px-2.5 py-1.5 text-[11px] text-[#115B3E]">自动推荐：${escapeHtml(autoText)}</div>` : ''}
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-[#DCE4E0]">
+<button type="button" id="tpClear" class="px-3 py-1.5 rounded-xl bg-white border border-[#D3DDD8] text-[#5F7169] text-xs font-semibold">清空 · 用自动</button>
+<button type="button" id="tpSave" class="px-4 py-1.5 rounded-xl bg-[#1A7F58] text-white text-xs font-semibold">保存</button>
+</div>
+</div>
+`);
+document.getElementById('tpClose').addEventListener('click', closeModal);
+document.getElementById('tpSave').addEventListener('click', () => {
+wk.topPriority = document.getElementById('tpInput').value.trim();
+persist();
+closeModal();
+showToast(wk.topPriority ? '本周 No.1 已设置' : '已改为自动推荐');
+render();
+});
+document.getElementById('tpClear').addEventListener('click', () => {
+wk.topPriority = '';
+persist();
+closeModal();
+showToast('已改为自动推荐');
+render();
+});
+}
 function renderWeekMatrix() {
 const weekId = getWeekIdFromMonday(uiState.currentMonday);
 const days = Array.from({ length: 7 }, (_, i) => addDays(uiState.currentMonday, i));
@@ -1041,7 +1094,7 @@ const renderEventSpans = (evs) => evs.map(e => e.urgent
 ? `<span class="inline-flex items-center gap-0.5 text-[#B42929] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-[#D63333] shrink-0"></span>${escapeHtml(e.title).replace(/^(.*?)（/, '$1<br>（')}</span>`
 : `<span class="text-[#1B2722] font-medium">${escapeHtml(e.title).replace(/^(.*?)（/, '$1<br>（')}</span>`
 ).join(' · ');
-const mondayEvents = appData.events.filter(ev => ev.date === days[0]);
+const topInfo = getWeekTopPriority(weekId);
 return `
 <div id="matrixScrollContainer" class="thin-scroll flex-1 min-h-0 overflow-auto bg-white">
 <table class="matrix-4plus3-table">
@@ -1051,14 +1104,15 @@ ${days.map(() => `<col class="col-day" />`).join('')}
 </colgroup>
 <thead class="sticky-head">
 <tr class="border-b-2 border-[#D3DDD8] bg-[#F7F9F8]">
-<th data-action="edit-events" data-date="${days[0]}" title="编辑周一的期限/事项" style="border-left:3px solid #D63333;" class="sticky-col bg-[#F3F6F4] text-left align-middle px-2 py-2 leading-tight border-r border-[#D3DDD8] cursor-pointer hover:bg-[#E5ECE8]">
-<div class="whitespace-normal break-words text-[10px] leading-snug">
-${mondayEvents.length > 0 ? renderEventSpans(mondayEvents) : ''}
+<th data-action="edit-top-priority" data-week-id="${escapeHtml(weekId)}" title="点击设置本周 No.1" style="border-left:3px solid #1A7F58;" class="sticky-col bg-[#E2F0E8] text-left align-top px-2 py-1.5 leading-tight border-r border-[#D3DDD8] cursor-pointer hover:bg-[#D4ECE0]">
+<div class="text-[9px] font-bold tracking-wider text-[#115B3E]">本周 No.1${topInfo.text && topInfo.isAuto ? ' · 自动' : ''}</div>
+<div class="whitespace-normal break-words text-[10px] leading-snug font-semibold text-[#1B2722] mt-0.5">
+${topInfo.text ? escapeHtml(topInfo.text) : '<span class="text-[#5F7169] font-medium">点击设置本周最重要的一件事</span>'}
 </div>
 </th>
 ${days.map(d => {
 const isToday = d === uiState.activeDate;
-const dayEvents = d === days[0] ? [] : appData.events.filter(ev => ev.date === d);
+const dayEvents = appData.events.filter(ev => ev.date === d);
 const hasUrgent = dayEvents.some(ev => ev.urgent);
 return `
 <td data-action="edit-events" data-date="${d}" class="align-middle px-1.5 py-2 border-r cursor-pointer hover:bg-[#E5ECE8] ${isToday ? 'border-[#B6D8C7] bg-[#D9EBE0] today-col-cell' : 'border-[#DCE4E0] bg-[#F7F9F8]'}">
@@ -1986,6 +2040,9 @@ render();
 });
 main.querySelectorAll('[data-action="edit-events"]').forEach(el => {
 el.addEventListener('click', () => openEventsModal(el.dataset.date));
+});
+main.querySelectorAll('[data-action="edit-top-priority"]').forEach(el => {
+el.addEventListener('click', () => openTopPriorityModal(el.dataset.weekId));
 });
 main.querySelectorAll('[data-action="set-active-date"]').forEach(el => {
 el.addEventListener('click', () => {
