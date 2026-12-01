@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lawyer-weekgrid-v12';
+const CACHE_NAME = 'lawyer-weekgrid-v13';
 const HTML_CACHE_KEY = './index.html';
 const ICON_ASSETS = ['./icon-512.png', './icon-1024.png'];
 
